@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elvis Evans Promo Videos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: broadcast-style single column, vertical 9:16 reel grid as the centrepiece */
+:root{
+  --bg:#f4f2ee;
+  --surface:#ffffff;
+  --ink:#141822;
+  --muted:#5b6170;
+  --line:#dcd8d0;
+  --accent:#e0412b; /* on-air red */
+  --accent-ink:#ffffff;
+  --display:"Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --body:"DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f121a; --surface:#181c27; --ink:#eef0f4; --muted:#9aa1b2; --line:#2a3040; --accent:#ff5a43; --accent-ink:#140a08;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f121a; --surface:#181c27; --ink:#eef0f4; --muted:#9aa1b2; --line:#2a3040; --accent:#ff5a43; --accent-ink:#140a08;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4.5vw,40px);font-weight:800}
+h3{font-size:20px;font-weight:600}
+p{margin:0}
+.muted{color:var(--muted)}
+
+/* top bar */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
+.brand{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:-.01em;text-decoration:none}
+.onair{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border:1.5px solid var(--accent);color:var(--accent);padding:5px 10px;border-radius:999px}
+.onair i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:block}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding:28px 0 56px}
+.hero h1{font-size:clamp(40px,7vw,76px);font-weight:800;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{font-size:19px;margin-top:18px;max-width:34em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;padding:14px 20px;border-radius:10px;border:2px solid var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.cred{margin-top:24px;font-size:14px;color:var(--muted)}
+.cred b{color:var(--ink)}
+.phone{justify-self:center;width:min(280px,80%);aspect-ratio:9/16;border-radius:28px;background:linear-gradient(160deg,#2b3550,#141822 55%,#3a1712);border:6px solid var(--ink);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;color:#fff}
+.phone .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center}
+.phone .play::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.phone small{font-size:11px;opacity:.85}
+.phone strong{font-family:var(--display);font-size:18px}
+
+/* sections */
+section{padding:56px 0;border-top:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:28px}
+.head p{max-width:30em}
+
+/* reel grid */
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.reel{aspect-ratio:9/16;border-radius:16px;position:relative;overflow:hidden;color:#fff;padding:14px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none}
+.reel .tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:rgba(0,0,0,.35);padding:4px 8px;border-radius:6px}
+.reel .meta strong{display:block;font-family:var(--display);font-size:17px;line-height:1.15}
+.reel .meta span{font-size:12px;opacity:.85}
+.reel .play{position:absolute;inset:0;margin:auto;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.reel .play::after{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.r1{background:linear-gradient(170deg,#b5532a,#3b1a10)}
+.reel.has-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.reel.has-video::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 60%,rgba(0,0,0,.6));z-index:1}
+.reel.has-video .tag,.reel.has-video .meta{position:relative;z-index:2}
+.r2{background:linear-gradient(170deg,#7a4b8c,#24152c)}
+.r3{background:linear-gradient(170deg,#2f6f8f,#0f2430)}
+.r4{background:linear-gradient(170deg,#3d7a4c,#12261a)}
+.r5{background:linear-gradient(170deg,#9a7b2e,#2a210c)}
+.r6{background:linear-gradient(170deg,#555d73,#171a22)}
+.r7{background:linear-gradient(170deg,#3a4fb0,#10152e)}
+.note{margin-top:14px;font-size:13px;color:var(--muted)}
+
+/* packages */
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pack{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.pack.feature{border:2px solid var(--accent)}
+.pack .label{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.pack ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+.pack .btn{margin-top:auto;justify-content:center;font-size:15px;padding:11px 16px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s;list-style:none;margin:0;padding:0}
+.steps li{border-top:3px solid var(--ink);padding-top:14px;counter-increment:s}
+.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--display);font-weight:800;color:var(--accent);display:block;font-size:22px;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.steps p{font-size:15px;color:var(--muted);margin-top:4px}
+
+/* gear */
+.gear{display:flex;flex-wrap:wrap;gap:10px}
+.gear span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-size:15px;font-weight:500}
+
+/* contact */
+.contact{background:var(--ink);color:var(--bg);border-radius:20px;padding:40px 28px;display:grid;gap:18px}
+.contact h2{color:var(--bg)}
+.contact .btn{border-color:var(--bg)}
+.contact .btn.primary{border-color:var(--accent)}
+.contact dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0;font-size:16px}
+.contact dt{opacity:.7}
+.contact dd{margin:0;font-weight:700}
+footer{padding:28px 0 40px;font-size:13px;color:var(--muted)}
+
+.reel.has-video .play{z-index:2}
+.player{position:fixed;inset:0;z-index:50;background:rgba(8,10,14,.94);display:none;align-items:center;justify-content:center;padding:16px}
+.player.open{display:flex}
+.player-box{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;max-height:100%}
+.player video{display:block;height:min(80vh,calc((100vw - 32px)*16/9));aspect-ratio:9/16;max-width:calc(100vw - 32px);background:#000;border-radius:14px}
+.player-bar{display:flex;gap:16px;align-items:center;justify-content:space-between;width:100%;color:#fff;font-size:14px}
+.player-bar a{color:#fff}
+.player-close{background:#fff;color:#141822;border:0;border-radius:999px;font:700 14px var(--body);padding:9px 16px;cursor:pointer}
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;gap:32px}
+  .phone{width:min(220px,62%)}
+  .packs{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){
+  .reels{grid-template-columns:1fr 1fr;gap:12px}
+  .steps{grid-template-columns:1fr}
+  body{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <a class="brand" href="#top">Elvis Evans</a>
+    <span class="onair"><i></i>Booking now</span>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <h1>Promo videos that make your business <em>impossible to scroll past</em>.</h1>
+        <p class="lead">Short vertical reels for restaurants, salons, real estate and brands, scripted, shot and presented by an experienced on-camera presenter. Made for Instagram, TikTok and WhatsApp Status.</p>
+        <div class="ctas">
+          <a class="btn primary" href="https://wa.me/message/KBY7JHMVETDEL1">Chat on WhatsApp</a>
+          <a class="btn" href="https://www.instagram.com/iam_e_evans">See my work on Instagram</a>
+        </div>      </div>
+      <div class="phone" aria-label="Showreel preview">
+        <span class="play" aria-hidden="true"></span>
+        <small>SHOWREEL 2026</small>
+        <strong>60 seconds of my best work</strong>
+      </div>
+    </div>
+
+    <section id="work">
+      <div class="head">
+        <h2>Recent work</h2>
+        <p class="muted">Every video is vertical 9:16, captioned, and edited to hook viewers in the first two seconds.</p>
+      </div>
+      <div class="reels">
+        <a class="reel r1 has-video" data-video="rest" href="https://www.instagram.com/iam_e_evans"><video src="media/rest/part08.mp4" poster="media/restaurant.jpg" autoplay muted loop playsinline aria-label="Restaurant promo preview: plated dishes and a drink being poured"></video><span class="tag">Restaurant</span><span class="play" aria-hidden="true"></span><span class="meta"><strong>Chef's kitchen promo</strong><span>Tap to watch · 2 min</span></span></a>
+        <a class="reel r7 has-video" data-video="gad" href="https://www.instagram.com/reel/DQxZ5HxDEYd/"><video src="media/gad/part00.mp4" poster="media/gadget.jpg" autoplay muted loop playsinline aria-label="Gadget review preview: unboxing the Comica EJOY D10 Pro microphone"></video><span class="tag">Gadget reviews</span><span class="play" aria-hidden="true"></span><span class="meta"><strong>Comica EJOY D10 Pro unboxing</strong><span>Tap to watch · 75s</span></span></a>
+        <a class="reel r2" href="https://www.instagram.com/iam_e_evans"><span class="tag">Beauty</span><span class="play" aria-hidden="true"></span><span class="meta"><strong>Salon transformation</strong><span>Before and after · 25s</span></span></a>
+        <a class="reel r3" href="https://www.instagram.com/iam_e_evans"><span class="tag">Real estate</span><span class="play" aria-hidden="true"></span><span class="meta"><strong>City-centre apartment tour</strong><span>Drone and interiors · 45s</span></span></a>
+        <a class="reel r4" href="https://www.instagram.com/iam_e_evans"><span class="tag">Fitness</span><span class="play" aria-hidden="true"></span><span class="meta"><strong>Gym membership drive</strong><span>Presenter-led ad · 30s</span></span></a>
+        <a class="reel r5" href="https://www.instagram.com/iam_e_evans"><span class="tag">Fashion</span><span class="play" aria-hidden="true"></span><span class="meta"><strong>New collection drop</strong><span>Product reel · 20s</span></span></a>
+        <a class="reel r6" href="https://www.instagram.com/iam_e_evans"><span class="tag">Business</span><span class="play" aria-hidden="true"></span><span class="meta"><strong>Meet the founder</strong><span>Interview · 60s</span></span></a>
+      </div>
+      <p class="note">Sample slots: each tile will hold a real video thumbnail and link.</p>
+    </section>
+
+    <section id="packages">
+      <div class="head">
+        <h2>Packages</h2>
+        <p class="muted">Monthly plans keep your page posting consistently. Message me for current prices.</p>
+      </div>
+      <div class="packs">
+        <div class="pack">
+          <span class="label">Starter</span>
+          <h3>One promo reel</h3>
+          <ul><li>Script and shot plan</li><li>Half-day shoot</li><li>One edited reel with captions</li></ul>
+          <a class="btn" href="https://wa.me/message/KBY7JHMVETDEL1">Get a quote</a>
+        </div>
+        <div class="pack feature">
+          <span class="label">Most popular</span>
+          <h3>Monthly content</h3>
+          <ul><li>4 reels per month</li><li>One shoot day per month</li><li>Captions and cover images</li><li>Posting-ready for IG and TikTok</li></ul>
+          <a class="btn primary" href="https://wa.me/message/KBY7JHMVETDEL1">Get a quote</a>
+        </div>
+        <div class="pack">
+          <span class="label">Premium</span>
+          <h3>Growth plan</h3>
+          <ul><li>8 reels per month</li><li>Aerial drone shots</li><li>Presenter-led ads with my voice</li><li>Monthly performance check-in</li></ul>
+          <a class="btn" href="https://wa.me/message/KBY7JHMVETDEL1">Get a quote</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="head"><h2>How it works</h2></div>
+      <ol class="steps">
+        <li><h3>Brief</h3><p>A short call about your business, your customers and what you want them to do.</p></li>
+        <li><h3>Script</h3><p>I write the hook, the message and the call to action before we shoot.</p></li>
+        <li><h3>Shoot</h3><p>Cinema camera, drone and studio microphones on location.</p></li>
+        <li><h3>Deliver</h3><p>Edited, captioned reels ready to post, with one round of changes.</p></li>
+      </ol>
+    </section>
+
+    <section id="gear">
+      <div class="head"><h2>Shot on</h2></div>
+      <div class="gear">
+        <span>Sony a7 V</span><span>DJI Mini 5 Pro drone</span><span>DJI Osmo Pocket 4P</span><span>Shure microphones</span><span>Comica wireless mics</span>
+      </div>
+    </section>
+
+    <section id="contact" style="border-top:none">
+      <div class="contact">
+        <h2>Let's make your next promo.</h2>
+        <p>Tell me about your business on WhatsApp and I'll reply with ideas and a price.</p>
+        <dl>
+          <dt>WhatsApp</dt><dd><a href="https://wa.me/message/KBY7JHMVETDEL1">+44 7516 526396</a></dd>
+          <dt>Instagram</dt><dd><a href="https://www.instagram.com/iam_e_evans">@iam_e_evans</a></dd>
+          <dt>Based in</dt><dd>Manchester, United Kingdom</dd>
+        </dl>
+        <div class="ctas" style="margin-top:4px">
+          <a class="btn primary" href="https://wa.me/message/KBY7JHMVETDEL1">Chat on WhatsApp</a>
+          <a class="btn" href="https://www.instagram.com/iam_e_evans">Follow on Instagram</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Elvis Evans · Promo videos, Manchester</footer>
+</div>
+<div class="player" id="player" role="dialog" aria-modal="true" aria-label="Video player">
+  <div class="player-box">
+    <video id="player-video" controls playsinline preload="auto"></video>
+    <div class="player-bar"><a id="player-ig" href="https://www.instagram.com/iam_e_evans">Watch on Instagram</a><button class="player-close" id="player-close" type="button">Close</button></div>
+  </div>
+</div>
+<script>
+(function(){
+  var VIDEOS = {
+    gad: {fps:30, mime:'video/mp4; codecs="avc1.640029, mp4a.40.2"', frames:[359,240,240,231,239,240,240,240,240,1], dir:'media/gad/', ig:'https://www.instagram.com/reel/DQxZ5HxDEYd/'},
+    rest: {fps:60, mime:'video/mp4; codecs="avc1.64002a, mp4a.40.2"', frames:[600,600,600,600,600,600,600,600,600,600,600,600,160], dir:'media/rest/', ig:'https://www.instagram.com/iam_e_evans'}
+  };
+  var modal=document.getElementById('player'), v=document.getElementById('player-video'), ig=document.getElementById('player-ig');
+  var session=0;
+  function partUrl(c,i){return c.dir+'part'+(i<10?'0':'')+i+'.mp4';}
+  function wait(t,ev){return new Promise(function(r){t.addEventListener(ev,r,{once:true});});}
+  function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
+  function bufferedEnd(t){var b=v.buffered;for(var i=0;i<b.length;i++){if(t>=b.start(i)-0.3&&t<=b.end(i))return b.end(i);}return -1;}
+  function open(key){
+    var c=VIDEOS[key]; if(!c) return false;
+    var my=++session;
+    var starts=[],acc=0; c.frames.forEach(function(f){starts.push(acc);acc+=f/c.fps;}); var total=acc;
+    ig.href=c.ig; modal.classList.add('open'); document.body.style.overflow='hidden';
+    var MS=window.ManagedMediaSource||window.MediaSource;
+    if(MS && MS.isTypeSupported && MS.isTypeSupported(c.mime)){
+      var ms=new MS(); v.disableRemotePlayback=true;
+      v.src=URL.createObjectURL(ms);
+      var next=0;
+      function partFor(t){for(var i=starts.length-1;i>=0;i--){if(t>=starts[i])return i;}return 0;}
+      v.onseeking=function(){ if(bufferedEnd(v.currentTime)<0) next=partFor(v.currentTime); };
+      ms.addEventListener('sourceopen',async function(){
+        if(my!==session) return;
+        var sb=ms.addSourceBuffer(c.mime);
+        try{ms.duration=total;}catch(e){}
+        var loaded={};
+        while(my===session){
+          if(next>=c.frames.length){ var all=true; for(var k=0;k<c.frames.length;k++){if(!loaded[k]){all=false;next=k;break;}} if(all){try{ms.endOfStream();}catch(e){} return;} }
+          var ahead=bufferedEnd(v.currentTime);
+          if(ahead>=0 && ahead-v.currentTime>40 && loaded[next]!==undefined){ await sleep(500); continue; }
+          if(ahead>=0 && ahead-v.currentTime>40){ await sleep(500); continue; }
+          var i=next;
+          if(loaded[i]){ next=i+1; continue; }
+          var buf; try{ buf=await (await fetch(partUrl(c,i))).arrayBuffer(); }catch(e){ await sleep(1000); continue; }
+          if(my!==session) return;
+          for(var attempt=0;attempt<3;attempt++){
+            try{
+              if(sb.updating) await wait(sb,'updateend');
+              sb.timestampOffset=starts[i];
+              sb.appendBuffer(buf); await wait(sb,'updateend');
+              loaded[i]=true; break;
+            }catch(e){
+              if(e && e.name==='QuotaExceededError' && v.currentTime>15){ sb.remove(0,v.currentTime-10); await wait(sb,'updateend'); }
+              else { await sleep(500); }
+            }
+          }
+          if(next===i) next=i+1;
+        }
+      });
+    } else {
+      var idx=0; v.disableRemotePlayback=false; v.src=partUrl(c,0);
+      v.onended=function(){ if(my!==session) return; idx++; if(idx<c.frames.length){ v.src=partUrl(c,idx); v.play().catch(function(){}); } };
+    }
+    v.play().catch(function(){});
+    return true;
+  }
+  function close(){ session++; v.pause(); v.onended=null; v.onseeking=null; v.removeAttribute('src'); v.load(); modal.classList.remove('open'); document.body.style.overflow=''; }
+  document.querySelectorAll('[data-video]').forEach(function(a){
+    a.addEventListener('click',function(e){ if(open(a.getAttribute('data-video'))) e.preventDefault(); });
+  });
+  document.getElementById('player-close').addEventListener('click',close);
+  modal.addEventListener('click',function(e){ if(e.target===modal) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&modal.classList.contains('open')) close(); });
+})();
+</script>
+</body>
+</html>
